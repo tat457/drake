@@ -1,0 +1,307 @@
+:root {
+  --bg-top: #081221;
+  --bg-bottom: #132f55;
+  --panel: #0a1a33;
+  --panel-border: #f8f0c8;
+  --text: #f7f4de;
+  --muted: #b7c4db;
+  --accent: #f8c44f;
+  --danger: #ff8c79;
+  --success: #91e18b;
+  --shadow: rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", monospace;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top, rgba(248, 196, 79, 0.16), transparent 28%),
+    linear-gradient(180deg, var(--bg-top), var(--bg-bottom));
+}
+
+button {
+  font: inherit;
+}
+
+.game-shell {
+  width: min(1100px, calc(100% - 24px));
+  margin: 24px auto;
+  display: grid;
+  gap: 16px;
+}
+
+.game-header,
+.scene-layout {
+  display: grid;
+  gap: 16px;
+}
+
+.game-header {
+  grid-template-columns: 1fr auto;
+  align-items: end;
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+  font-size: 0.72rem;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+}
+
+h2 {
+  font-size: 1rem;
+  margin-bottom: 12px;
+}
+
+.panel {
+  border: 4px solid var(--panel-border);
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(17, 34, 66, 0.98), rgba(7, 18, 38, 0.98));
+  box-shadow: 0 14px 30px var(--shadow);
+  padding: 16px;
+}
+
+.status-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.status-grid div {
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 12px;
+}
+
+.status-grid span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  margin-bottom: 4px;
+}
+
+.status-grid strong {
+  font-size: 1.02rem;
+}
+
+.scene-layout {
+  grid-template-columns: minmax(0, 1.2fr) minmax(320px, 0.8fr);
+}
+
+.scene-panel {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 16px;
+  align-items: center;
+}
+
+.scene-art {
+  min-height: 180px;
+  border-radius: 18px;
+  border: 3px solid rgba(248, 240, 200, 0.4);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.1), transparent),
+    linear-gradient(180deg, #79c2ff 0 45%, #76c66d 45% 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.scene-art::before,
+.scene-art::after {
+  content: "";
+  position: absolute;
+}
+
+.scene-art::before {
+  width: 64px;
+  height: 64px;
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 50%;
+  top: 18px;
+  right: 18px;
+}
+
+.scene-art::after {
+  inset: auto 14px 12px 14px;
+  height: 36px;
+  border-radius: 18px 18px 10px 10px;
+  background: rgba(24, 80, 37, 0.42);
+}
+
+.scene-art.town {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.1), transparent),
+    linear-gradient(180deg, #8ed6ff 0 50%, #93d67c 50% 100%);
+}
+
+.scene-art.field {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent),
+    linear-gradient(180deg, #67b9ff 0 42%, #7ac56b 42% 100%);
+}
+
+.scene-art.cave {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent),
+    linear-gradient(180deg, #495570 0 40%, #2c3548 40% 100%);
+}
+
+.scene-art.castle {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.12), transparent),
+    linear-gradient(180deg, #87d2ff 0 48%, #79b26a 48% 100%);
+}
+
+.battle-panel {
+  display: grid;
+  gap: 16px;
+}
+
+.enemy-area {
+  min-height: 180px;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  text-align: center;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.enemy-card {
+  width: 100%;
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+}
+
+.enemy-sprite {
+  width: 120px;
+  height: 120px;
+  border-radius: 50% 50% 40% 40%;
+  position: relative;
+  background: var(--enemy-color, #77d3ff);
+  border: 4px solid rgba(255, 255, 255, 0.4);
+  box-shadow: inset 0 -12px 0 rgba(0, 0, 0, 0.16);
+}
+
+.enemy-sprite::before,
+.enemy-sprite::after {
+  content: "";
+  position: absolute;
+  background: #112;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  top: 40px;
+}
+
+.enemy-sprite::before {
+  left: 32px;
+}
+
+.enemy-sprite::after {
+  right: 32px;
+}
+
+.enemy-smile {
+  width: 38px;
+  height: 18px;
+  border-bottom: 4px solid #112;
+  border-radius: 0 0 30px 30px;
+  margin-top: -62px;
+}
+
+.enemy-empty {
+  color: var(--muted);
+}
+
+.battle-actions,
+.command-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+button {
+  border: 2px solid rgba(248, 240, 200, 0.7);
+  border-radius: 12px;
+  padding: 12px;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.05);
+  cursor: pointer;
+  transition: transform 120ms ease, background 120ms ease, opacity 120ms ease;
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.11);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ghost-button {
+  min-width: 140px;
+}
+
+.log-panel {
+  min-height: 240px;
+}
+
+.message-log {
+  display: grid;
+  gap: 8px;
+  max-height: 320px;
+  overflow: auto;
+  padding-right: 4px;
+}
+
+.message-entry {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  line-height: 1.55;
+}
+
+.message-entry.system {
+  border-left: 4px solid var(--accent);
+}
+
+.message-entry.good {
+  border-left: 4px solid var(--success);
+}
+
+.message-entry.bad {
+  border-left: 4px solid var(--danger);
+}
+
+@media (max-width: 860px) {
+  .status-grid,
+  .scene-layout,
+  .scene-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .game-header {
+    grid-template-columns: 1fr;
+  }
+}
