@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>勇者の冒険</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="game-header">
+      <div>
+        <p class="eyebrow">Retro RPG</p>
+        <h1>勇者の冒険</h1>
+      </div>
+      <button id="restartButton" class="ghost-button" type="button">さいしょから</button>
+    </header>
+
+    <section class="status-panel panel">
+      <div class="status-grid">
+        <div><span>なまえ</span><strong id="heroName">ゆうしゃ</strong></div>
+        <div><span>レベル</span><strong id="heroLevel">1</strong></div>
+        <div><span>HP</span><strong id="heroHp">20 / 20</strong></div>
+        <div><span>MP</span><strong id="heroMp">8 / 8</strong></div>
+        <div><span>こうげき</span><strong id="heroAttack">6</strong></div>
+        <div><span>ぼうぎょ</span><strong id="heroDefense">3</strong></div>
+        <div><span>G</span><strong id="heroGold">30</strong></div>
+        <div><span>EXP</span><strong id="heroExp">0</strong></div>
+      </div>
+    </section>
+
+    <section class="scene-layout">
+      <section class="panel scene-panel">
+        <div class="scene-art" id="sceneArt" aria-hidden="true"></div>
+        <div>
+          <h2 id="locationName">ラダトムの町</h2>
+          <p id="locationDescription">
+            城下町には宿屋とどうぐ屋があり、冒険の準備ができます。
+          </p>
+        </div>
+      </section>
+
+      <section class="panel battle-panel" id="battlePanel">
+        <h2>たたかい</h2>
+        <div id="enemyArea" class="enemy-area">
+          <p class="enemy-empty">まだ まものは あらわれていない。</p>
+        </div>
+        <div class="battle-actions">
+          <button id="attackButton" type="button">こうげき</button>
+          <button id="spellButton" type="button">ホイミ (MP 3)</button>
+          <button id="guardButton" type="button">ぼうぎょ</button>
+          <button id="runButton" type="button">にげる</button>
+        </div>
+      </section>
+    </section>
+
+    <section class="panel command-panel">
+      <h2>コマンド</h2>
+      <div id="commandButtons" class="command-buttons"></div>
+    </section>
+
+    <section class="panel log-panel">
+      <h2>メッセージ</h2>
+      <div id="messageLog" class="message-log" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
